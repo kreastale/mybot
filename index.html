@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>أسعار البوتات | Bot Pricing</title>
+    <style>
+        :root {
+            --bg-color: #0f0f1a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --primary-blue: #00d2ff;
+            --primary-orange: #ff9472;
+            --primary-purple: #8e2de2;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1a2e 0%, var(--bg-color) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(to right, #00d2ff, #8e2de2, #ff9472, #00d2ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-flow 3s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(142, 45, 226, 0.3));
+        }
+
+        @keyframes gradient-flow { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px 20px;
+            width: 280px;
+            text-align: center;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: rgba(255, 255, 255, 0.3); }
+
+        .price { font-size: 3rem; font-weight: 800; display: block; margin: 10px 0; }
+        .normal .price { color: var(--primary-blue); }
+        .comfort .price { color: var(--primary-orange); }
+        .system .price { color: var(--primary-purple); }
+
+        .features-list {
+            text-align: right;
+            margin: 20px 0;
+            padding: 0;
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        body.en .features-list { text-align: left; }
+
+        .features-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            margin-left: 10px;
+            color: #4ade80;
+        }
+        body.en .features-list li::before { margin-left: 0; margin-right: 10px; }
+
+        .btn-link {
+            padding: 12px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .card:hover .btn-link { background: white; color: black; }
+
+        .terms-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 600px;
+            width: 90%;
+            text-align: right;
+        }
+        body.en .terms-section { text-align: left; }
+    </style>
+</head>
+<body id="body">
+
+    <button class="lang-switch" onclick="toggleLanguage()">English</button>
+
+    <h1 id="mainTitle" class="main-title">أسعار البوتات</h1>
+
+    <div class="container">
+        <div class="card normal">
+            <h2 id="t1">باقة عادي</h2>
+            <span class="price">20k</span>
+            <ul class="features-list">
+                <li id="f1">10 أوامر مختلفة</li>
+                <li id="f2">إستضافة مجانية</li>
+            </ul>
+            <a href="https://discord.gg/dDw9vyQ4HR" target="_blank" id="t3" class="btn-link">اطلب الآن</a>
+        </div>
+
+        <div class="card comfort">
+            <h2 id="t4">باقة الراحة</h2>
+            <span class="price">40k</span>
+            <ul class="features-list">
+                <li id="f3">25 أمر مختلف</li>
+                <li id="f4">صورة خاصة للبوت</li>
+                <li id="f5">إستضافة دائمة</li>
+            </ul>
+            <a href="https://discord.gg/dDw9vyQ4HR" target="_blank" id="t6" class="btn-link">اطلب الآن</a>
+        </div>
+
+        <div class="card system">
+            <h2 id="t7">باقة السيستم</h2>
+            <span class="price">70k</span>
+            <ul class="features-list">
+                <li id="f6">50 أمر مختلف</li>
+                <li id="f7">صورة خاصة للبوت</li>
+                <li id="f8">إستضافة مجانية</li>
+            </ul>
+            <a href="https://discord.gg/dDw9vyQ4HR" target="_blank" id="t9" class="btn-link">اطلب الآن</a>
+        </div>
+    </div>
+
+    <div class="terms-section">
+        <h3 id="hTerms">شروط قبول الطلب</h3>
+        <ul style="list-style: none; padding: 0;" id="termsList">
+            <li id="li1">• ما يكون الطلب إعجازي أو مستحيل.</li>
+            <li id="li2">• البوتات بدون لوحة تحكم (Dashboard).</li>
+            <li id="li3">• ممنوع طلب أي نوع من التخفيضات.</li>
+        </ul>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+        const translations = {
+            ar: {
+                main: "أسعار البوتات", btn: "English",
+                t1: "باقة عادي", t3: "اطلب الآن",
+                t4: "باقة الراحة", t6: "اطلب الآن",
+                t7: "باقة السيستم", t9: "اطلب الآن",
+                f1: "10 أوامر مختلفة", f2: "إستضافة مجانية",
+                f3: "25 أمر مختلف", f4: "صورة خاصة للبوت", f5: "إستضافة دائمة",
+                f6: "50 أمر مختلف", f7: "صورة خاصة للبوت", f8: "إستضافة مجانية",
+                hTerms: "شروط قبول الطلب", li1: "• ما يكون الطلب إعجازي أو مستحيل.", li2: "• البوتات بدون لوحة تحكم (Dashboard).", li3: "• ممنوع طلب أي نوع من التخفيضات."
+            },
+            en: {
+                main: "Bot Pricing", btn: "عربي",
+                t1: "Normal Plan", t3: "Order Now",
+                t4: "Comfort Plan", t6: "Order Now",
+                t7: "System Plan", t9: "Order Now",
+                f1: "10 Different Commands", f2: "Free Hosting",
+                f3: "25 Different Commands", f4: "Custom Bot Image", f5: "Permanent Hosting",
+                f6: "50 Different Commands", f7: "Custom Bot Image", f8: "Free Hosting",
+                hTerms: "Order Terms", li1: "• No impossible requests.", li2: "• No Dashboard included.", li3: "• No discounts allowed."
+            }
+        };
+
+        function toggleLanguage() {
+            const body = document.getElementById('body');
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            body.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
+            body.classList.toggle('en');
+            
+            document.querySelector('.lang-switch').innerText = translations[currentLang].btn;
+            document.getElementById('mainTitle').innerText = translations[currentLang].main;
+            document.getElementById('hTerms').innerText = translations[currentLang].hTerms;
+
+            ["t1","t3","t4","t6","t7","t9","f1","f2","f3","f4","f5","f6","f7","f8","li1","li2","li3"].forEach(id => {
+                document.getElementById(id).innerText = translations[currentLang][id];
+            });
+        }
+    </script>
+</body>
+</html>
